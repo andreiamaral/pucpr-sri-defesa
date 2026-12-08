@@ -18,21 +18,59 @@
 body.full #bar{opacity:0;transition:opacity .3s}body.full #bar:hover{opacity:1}
 body.full #stage{inset:0}
 @media (max-width:760px){#bar{font-size:13px;gap:6px;padding:0 6px}#bar .opt{display:none}}
-#bar .pres{opacity:.55;font-size:13px;padding:6px 9px}#bar .pres:hover{opacity:1}#bar .pres{opacity:.55;font-size:13px;padding:6px 9px}#bar .pres:hover{opacity:1}#bar .pres{opacity:.55;font-size:13px;padding:6px 9px}#bar .pres:hover{opacity:1}</style></head><body>
-<div id="stage" title="Clique: avança (no quarto esquerdo, volta)"><img id="img" src="slides/slide-01.webp" alt="Slide 1: Peças de um robô humanoide para centros logísticos"></div>
+#bar .pres{opacity:.55;font-size:13px;padding:6px 9px}#bar .pres:hover{opacity:1}@font-face{font-family:"Instrument Sans";src:url("fonts/InstrumentSans-Variable.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/InstrumentSerif-Italic.woff2") format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Space Mono";src:url("fonts/SpaceMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-VariableFont_wght.ttf") format("truetype");font-weight:100 800;font-display:swap}
+:root,[data-theme="dark"]{--ouro:#F9BD01;--sobre-ouro:#0A0909;--ouro-texto:#F9BD01;--destaque:#77D5FF;--fundo:#0A0909;--sup:#141311;--sup2:#1A1816;--texto:#F2EEE6;--apoio:#A8A29A;--linha:#262321;--contorno:#6A655C;--ok:#5CC98A;--alerta:#FF9F5A;--erro:#E07A72;--foco:#F9BD01}
+[data-theme="light"]{--ouro:#F9BD01;--sobre-ouro:#0A0909;--ouro-texto:#7A5600;--destaque:#006685;--fundo:#FAF8F3;--sup:#FFFFFF;--sup2:#F1EDE4;--texto:#1A1816;--apoio:#5C5850;--linha:#E2DDD2;--contorno:#8C877D;--ok:#1E7A47;--alerta:#9A4A00;--erro:#B3261E;--foco:#7A5600}
+html,body{background:var(--fundo)!important;color:var(--texto)!important;font-family:"Instrument Sans",system-ui,sans-serif!important}
+button,select,a{font-family:inherit}
+:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.wm{font-family:"Space Mono",monospace;font-weight:400;color:var(--apoio);font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.wm-i{font-family:"Space Mono",monospace;font-weight:400;white-space:nowrap}
+.wm-i sup{font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:.55em;position:relative;top:-.32em;vertical-align:baseline;color:var(--ouro-texto)}
+.wm sup{font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:.55em;position:relative;top:-.32em;vertical-align:baseline;color:var(--ouro-texto)}
+#tema{opacity:.8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#stage img{background:var(--fundo)!important;box-shadow:0 0 0 1px var(--linha)!important}
+#bar{background:var(--sup)!important;border-top:1px solid var(--linha)!important}
+#bar button,#bar a{color:var(--texto)!important;background:var(--sup2)!important;border:1px solid var(--contorno)!important;border-radius:12px!important}
+#bar button:hover,#bar a:hover{background:var(--linha)!important}
+#bar .play{background:var(--ouro)!important;border-color:var(--ouro)!important;color:var(--sobre-ouro)!important}
+#bar .play.on{outline:2px solid var(--texto)}
+#info b{color:var(--ouro-texto)!important}#info .ag{color:var(--destaque)!important}
+#num{color:var(--apoio)!important}#prog{background:var(--ouro)!important}
+</style></head><body>
+<div id="stage" title="Clique: avança (no quarto esquerdo, volta)"><img id="img" src="slides-escuro/slide-01.webp" alt="Slide 1: Peças de um robô humanoide para centros logísticos"></div>
 <div id="prog"></div>
 <div id="bar">
 <button id="prev" title="Anterior (←)">◀</button><button id="next" title="Próximo (→)">▶</button>
 <span id="num">1 / 18</span><span id="info"></span><span class="sp"></span>
-<button id="play" class="play hide" title="Tocar o áudio do agente (espaço ou A)"></button>
+<button id="play" class="play hide" title="Tocar o áudio do A0X³ (espaço ou A)"></button>
 <button id="playShort" class="play hide" title="Versão curta (C)"></button>
 <button id="fs" title="Tela cheia (F)">⛶ tela cheia</button>
 <button id="pres" class="pres opt" title="Abrir a tela do apresentador numa janela (P)">apresentador</button>
 <a class="opt" href="roteiro.html">roteiro</a>
-<a class="opt" href="https://github.com/andreiamaral/pucpr-sri-defesa">repositório</a>
+<a class="opt" href="https://github.com/andreiamaral/pucpr-sri-defesa">repositório</a><span class="wm" aria-label="A0X ao cubo">A0X<sup aria-hidden="true">3</sup></span>
 </div>
 <audio id="au" preload="none"></audio>
 <noscript><p style="padding:1em">Sem JavaScript: os slides estão em <a href="slides/">slides/</a>, os áudios em <a href="audio/">audio/</a> e o roteiro em <a href="roteiro.html">roteiro.html</a>.</p></noscript>
+<script>
+/* tema A0X³: preto é o padrão. Alternativa escondida: tecla M (ou ?tema=claro). A troca sincroniza as duas janelas por localStorage. */
+const TK='sri-tema';
+function temaAtual(){const q=new URLSearchParams(location.search).get('tema');return q==='claro'?'claro':'escuro';}
+let TEMA=temaAtual();
+function TS(p){return p.replace(/^slides\//,'slides-'+TEMA+'/');}
+function aplicaTema(t,salva){TEMA=t;document.documentElement.dataset.theme=(t==='claro'?'light':'dark');
+ if(salva){try{localStorage.setItem(TK,t);}catch(e){}}
+ if(typeof __repinta==='function')__repinta();}
+aplicaTema(TEMA,false);
+window.addEventListener('storage',e=>{if(e.key===TK&&e.newValue&&e.newValue!==TEMA)aplicaTema(e.newValue,false);});
+function wmFix(r){r=r||document.body;if(!r)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>(n.nodeValue.indexOf('A0X³')>=0&&!n.parentNode.closest('script,style,title,.wm-i'))?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);
+ L.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(A0X³)/).forEach(p=>{if(p==='A0X³'){const e=document.createElement('span');e.className='wm-i';e.setAttribute('aria-label','A0X ao cubo');e.innerHTML='A0X<sup aria-hidden="true">3</sup>';f.appendChild(e);}else if(p)f.appendChild(document.createTextNode(p));});n.parentNode.replaceChild(f,n);});}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target&&e.target.tagName==='SELECT'))return;if(e.key==='m'||e.key==='M'){e.preventDefault();aplicaTema(TEMA==='claro'?'escuro':'claro',true);}});
+</script>
 <script>
 const CH='sri-defesa-0912',KEY='sri-defesa-sync';let bc=null;try{bc=new BroadcastChannel(CH);}catch(e){}
 const ME=Math.random().toString(36).slice(2);
@@ -42,19 +80,19 @@ function onMsg(f){const h=m=>{if(!m||m.src===ME||SEEN.has(m.mid))return;SEEN.add
  if(bc)bc.onmessage=e=>h(e.data);
  window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{h(JSON.parse(e.newValue));}catch(x){}});}
 
-const S=[{"n": 1, "img": "slides/slide-01.webp", "alt": "Slide 1: Peças de um robô humanoide para centros logísticos", "bloco": "E1", "quem": "Andrei", "audio": null}, {"n": 2, "img": "slides/slide-02.webp", "alt": "Slide 2: Um repositório, seis práticas, tudo em simulação", "bloco": "A1", "quem": "Agente", "audio": {"id": "A1", "src": "audio/A1.mp3", "dur": "0:57", "short": null}}, {"n": 3, "img": "slides/slide-03.webp", "alt": "Slide 3: Tudo está no GitHub", "bloco": "E1b", "quem": "Andrei", "audio": null}, {"n": 4, "img": "slides/slide-04.webp", "alt": "Slide 4: Saber onde estou e ir até o alvo", "bloco": "E2", "quem": "Andrei", "audio": null}, {"n": 5, "img": "slides/slide-05.webp", "alt": "Slide 5: Controle proporcional: chega com distância ≤ 0,05", "bloco": "A2", "quem": "Agente", "audio": {"id": "A2", "src": "audio/A2.mp3", "dur": "1:04", "short": null}}, {"n": 6, "img": "slides/slide-06.webp", "alt": "Slide 6: O robô passa a ver: LiDAR e desvio de obstáculo", "bloco": "E3", "quem": "Andrei", "audio": null}, {"n": 7, "img": "slides/slide-07.webp", "alt": "Slide 7: LiDAR em XY e desvio por três setores", "bloco": "A3", "quem": "Agente", "audio": {"id": "A3", "src": "audio/A3.mp3", "dur": "1:26", "short": {"id": "A3c", "src": "audio/A3c.mp3", "dur": "1:16"}}}, {"n": 8, "img": "slides/slide-08.webp", "alt": "Slide 8: Um referencial comum para tudo que o robô mede", "bloco": "E4", "quem": "Andrei", "audio": null}, {"n": 9, "img": "slides/slide-09.webp", "alt": "Slide 9: Mapa em odom, no instante de cada scan", "bloco": "A4", "quem": "Agente", "audio": {"id": "A4", "src": "audio/A4.mp3", "dur": "0:56", "short": null}}, {"n": 10, "img": "slides/slide-10.webp", "alt": "Slide 10: Três jeitos de decidir a velocidade", "bloco": "E5", "quem": "Andrei", "audio": null}, {"n": 11, "img": "slides/slide-11.webp", "alt": "Slide 11: PID, Fuzzy Mamdani e híbrido com histerese", "bloco": "A5", "quem": "Agente", "audio": {"id": "A5", "src": "audio/A5.mp3", "dur": "1:34", "short": {"id": "A5c", "src": "audio/A5c.mp3", "dur": "1:18"}}}, {"n": 12, "img": "slides/slide-12.webp", "alt": "Slide 12: Reconhecer o que está em volta", "bloco": "E6", "quem": "Andrei", "audio": null}, {"n": 13, "img": "slides/slide-13.webp", "alt": "Slide 13: YOLO12n: 73,20 % de precisão no teste retido", "bloco": "A6", "quem": "Agente", "audio": {"id": "A6", "src": "audio/A6.mp3", "dur": "1:04", "short": null}}, {"n": 14, "img": "slides/slide-14.webp", "alt": "Slide 14: Quatro destinos, um de cada vez", "bloco": "E7", "quem": "Andrei", "audio": null}, {"n": 15, "img": "slides/slide-15.webp", "alt": "Slide 15: 16 de 16 critérios: as quatro metas confirmadas", "bloco": "A7", "quem": "Agente", "audio": {"id": "A7", "src": "audio/A7.mp3", "dur": "1:33", "short": {"id": "A7c", "src": "audio/A7c.mp3", "dur": "1:19"}}}, {"n": 16, "img": "slides/slide-16.webp", "alt": "Slide 16: Demonstração ao vivo: a missão Nav2", "bloco": "Demo · A8 (reserva)", "quem": "Andrei / Agente", "audio": {"id": "A8", "src": "audio/A8.mp3", "dur": "0:34", "short": null}}, {"n": 17, "img": "slides/slide-17.webp", "alt": "Slide 17: Seis peças de um humanoide no centro logístico", "bloco": "E8", "quem": "Andrei", "audio": null}, {"n": 18, "img": "slides/slide-18.webp", "alt": "Slide 18: Perguntas", "bloco": "E9", "quem": "Andrei", "audio": null}];let i=0;const img=document.getElementById('img'),info=document.getElementById('info'),num=document.getElementById('num'),
+const S=[{"n": 1, "img": "slides/slide-01.webp", "alt": "Slide 1: Peças de um robô humanoide para centros logísticos", "bloco": "E1", "quem": "Andrei", "audio": null}, {"n": 2, "img": "slides/slide-02.webp", "alt": "Slide 2: Um repositório, seis práticas, tudo em simulação", "bloco": "A1", "quem": "A0X³", "audio": {"id": "A1", "src": "audio/A1.mp3", "dur": "0:50", "short": null}}, {"n": 3, "img": "slides/slide-03.webp", "alt": "Slide 3: Tudo está no GitHub", "bloco": "E1b", "quem": "Andrei", "audio": null}, {"n": 4, "img": "slides/slide-04.webp", "alt": "Slide 4: Saber onde estou e ir até o alvo", "bloco": "E2", "quem": "Andrei", "audio": null}, {"n": 5, "img": "slides/slide-05.webp", "alt": "Slide 5: Controle proporcional: chega com distância ≤ 0,05", "bloco": "A2", "quem": "A0X³", "audio": {"id": "A2", "src": "audio/A2.mp3", "dur": "0:59", "short": null}}, {"n": 6, "img": "slides/slide-06.webp", "alt": "Slide 6: O robô passa a ver: LiDAR e desvio de obstáculo", "bloco": "E3", "quem": "Andrei", "audio": null}, {"n": 7, "img": "slides/slide-07.webp", "alt": "Slide 7: LiDAR em XY e desvio por três setores", "bloco": "A3", "quem": "A0X³", "audio": {"id": "A3", "src": "audio/A3.mp3", "dur": "1:15", "short": {"id": "A3c", "src": "audio/A3c.mp3", "dur": "1:05"}}}, {"n": 8, "img": "slides/slide-08.webp", "alt": "Slide 8: Um referencial comum para tudo que o robô mede", "bloco": "E4", "quem": "Andrei", "audio": null}, {"n": 9, "img": "slides/slide-09.webp", "alt": "Slide 9: Mapa em odom, no instante de cada scan", "bloco": "A4", "quem": "A0X³", "audio": {"id": "A4", "src": "audio/A4.mp3", "dur": "0:52", "short": null}}, {"n": 10, "img": "slides/slide-10.webp", "alt": "Slide 10: Três jeitos de decidir a velocidade", "bloco": "E5", "quem": "Andrei", "audio": null}, {"n": 11, "img": "slides/slide-11.webp", "alt": "Slide 11: PID, Fuzzy Mamdani e híbrido com histerese", "bloco": "A5", "quem": "A0X³", "audio": {"id": "A5", "src": "audio/A5.mp3", "dur": "1:26", "short": {"id": "A5c", "src": "audio/A5c.mp3", "dur": "1:12"}}}, {"n": 12, "img": "slides/slide-12.webp", "alt": "Slide 12: Reconhecer o que está em volta", "bloco": "E6", "quem": "Andrei", "audio": null}, {"n": 13, "img": "slides/slide-13.webp", "alt": "Slide 13: YOLO12n: 73,20 % de precisão no teste retido", "bloco": "A6", "quem": "A0X³", "audio": {"id": "A6", "src": "audio/A6.mp3", "dur": "0:55", "short": null}}, {"n": 14, "img": "slides/slide-14.webp", "alt": "Slide 14: Quatro destinos, um de cada vez", "bloco": "E7", "quem": "Andrei", "audio": null}, {"n": 15, "img": "slides/slide-15.webp", "alt": "Slide 15: 16 de 16 critérios: as quatro metas confirmadas", "bloco": "A7", "quem": "A0X³", "audio": {"id": "A7", "src": "audio/A7.mp3", "dur": "1:27", "short": {"id": "A7c", "src": "audio/A7c.mp3", "dur": "1:13"}}}, {"n": 16, "img": "slides/slide-16.webp", "alt": "Slide 16: Demonstração ao vivo: a missão Nav2", "bloco": "Demo · A8 (reserva)", "quem": "Andrei / A0X³", "audio": {"id": "A8", "src": "audio/A8.mp3", "dur": "0:31", "short": null}}, {"n": 17, "img": "slides/slide-17.webp", "alt": "Slide 17: Seis peças de um humanoide no centro logístico", "bloco": "E8", "quem": "Andrei", "audio": null}, {"n": 18, "img": "slides/slide-18.webp", "alt": "Slide 18: Perguntas", "bloco": "E9", "quem": "Andrei", "audio": null}];let i=0;const img=document.getElementById('img'),info=document.getElementById('info'),num=document.getElementById('num'),
 prog=document.getElementById('prog'),pl=document.getElementById('play'),ps=document.getElementById('playShort'),au=document.getElementById('au');
 let cur=null;
 function st(){send({type:'audio',n:i+1,id:cur,playing:!!cur&&!au.paused});}
 function stop(){au.pause();au.removeAttribute('src');au.load();cur=null;pl.classList.remove('on');ps.classList.remove('on');label();}
 function label(){const a=S[i].audio;if(!a)return;pl.textContent=(cur===a.id?'■ parar ':'▶ ')+a.id+' ('+a.dur+')';
  if(a.short)ps.textContent=(cur===a.short.id?'■ parar ':'▶ ')+a.short.id+' curto ('+a.short.dur+')';}
-function show(n,quiet){const was=cur;stop();i=Math.max(0,Math.min(S.length-1,n));const s=S[i];img.src=s.img;img.alt=s.alt;
- const ag=s.quem.startsWith('Agente');info.innerHTML='<b class="'+(ag?'ag':'')+'">'+s.quem+' · '+s.bloco+'</b>';
+function show(n,quiet){const was=cur;stop();i=Math.max(0,Math.min(S.length-1,n));const s=S[i];img.src=TS(s.img);img.alt=s.alt;
+ const ag=s.quem.startsWith('A0X');info.innerHTML='<b class="'+(ag?'ag':'')+'">'+s.quem+' · '+s.bloco+'</b>';
  num.textContent=(i+1)+' / '+S.length;prog.style.width=((i+1)/S.length*100)+'%';
  pl.classList.toggle('hide',!s.audio);ps.classList.toggle('hide',!(s.audio&&s.audio.short));label();
  if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
- if(i+1<S.length){const p=new Image();p.src=S[i+1].img;}
+ if(i+1<S.length){const p=new Image();p.src=TS(S[i+1].img);}
  if(!quiet)send({type:'slide',n:i+1});if(was)st();}
 function toggle(short){const a=S[i].audio;if(!a)return;const t=short?a.short:a;if(!t)return;
  if(cur===t.id){stop();st();return;}au.src=t.src;cur=t.id;au.play().then(st,()=>{cur=null;label();st();});pl.classList.toggle('on',!short);ps.classList.toggle('on',!!short);label();}
@@ -82,4 +120,5 @@ onMsg(m=>{if(m.type==='goto'&&m.n-1!==i)show(m.n-1,true);
 window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1))-1;if(n!==i&&n>=0)show(n);});
 show((parseInt(location.hash.slice(1))||1)-1);
 </script>
+<script>function __repinta(){img.src=TS(S[i].img);}const __show=show;show=function(){const r=__show.apply(this,arguments);wmFix();return r;};wmFix();aplicaTema(TEMA,false);</script>
 </body></html>

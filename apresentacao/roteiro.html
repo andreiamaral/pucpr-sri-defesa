@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roteiro — Defesa SRI 09/12/2026 · Andrei Amaral + agente de voz</title><style>
+<title>Roteiro — Defesa SRI 09/12/2026 · Andrei Amaral e A0X³ (agente pessoal do Andrei)</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1e293b;background:#f8fafc;line-height:1.55}
 main{max-width:860px;margin:0 auto;padding:24px 18px 80px}h1{font-size:1.7rem;margin:.2em 0}
 .top a{color:#0f766e}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:12px 0 28px;background:#fff}
@@ -13,124 +13,161 @@ p{margin:.35em 0}em.cue{color:#64748b}code{background:#f1f5f9;padding:0 4px;bord
 audio{width:100%;margin:8px 0 4px}details{margin:8px 0;background:#f8fafc;border-radius:6px;padding:4px 10px}summary{cursor:pointer;color:#334155}
 .note{color:#64748b;font-size:.9rem}
 @media print{audio,details summary::marker{display:none}section{break-inside:avoid}}
-</style></head><body><main>
+@font-face{font-family:"Instrument Sans";src:url("fonts/InstrumentSans-Variable.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/InstrumentSerif-Italic.woff2") format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Space Mono";src:url("fonts/SpaceMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-VariableFont_wght.ttf") format("truetype");font-weight:100 800;font-display:swap}
+:root,[data-theme="dark"]{--ouro:#F9BD01;--sobre-ouro:#0A0909;--ouro-texto:#F9BD01;--destaque:#77D5FF;--fundo:#0A0909;--sup:#141311;--sup2:#1A1816;--texto:#F2EEE6;--apoio:#A8A29A;--linha:#262321;--contorno:#6A655C;--ok:#5CC98A;--alerta:#FF9F5A;--erro:#E07A72;--foco:#F9BD01}
+[data-theme="light"]{--ouro:#F9BD01;--sobre-ouro:#0A0909;--ouro-texto:#7A5600;--destaque:#006685;--fundo:#FAF8F3;--sup:#FFFFFF;--sup2:#F1EDE4;--texto:#1A1816;--apoio:#5C5850;--linha:#E2DDD2;--contorno:#8C877D;--ok:#1E7A47;--alerta:#9A4A00;--erro:#B3261E;--foco:#7A5600}
+html,body{background:var(--fundo)!important;color:var(--texto)!important;font-family:"Instrument Sans",system-ui,sans-serif!important}
+button,select,a{font-family:inherit}
+:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.wm{font-family:"Space Mono",monospace;font-weight:400;color:var(--apoio);font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.wm-i{font-family:"Space Mono",monospace;font-weight:400;white-space:nowrap}
+.wm-i sup{font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:.55em;position:relative;top:-.32em;vertical-align:baseline;color:var(--ouro-texto)}
+.wm sup{font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:.55em;position:relative;top:-.32em;vertical-align:baseline;color:var(--ouro-texto)}
+#tema{opacity:.8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+main{color:var(--texto)}h1,h2{color:var(--texto);font-weight:600}.dupla{color:var(--apoio);margin:.1em 0 .8em}
+.top a,main a{color:var(--destaque)!important}table{background:var(--sup)!important}
+td,th{border:1px solid var(--linha)!important}th{background:var(--sup2)!important;color:var(--texto)}
+section{background:var(--sup)!important;border:1px solid var(--linha)!important;border-left:6px solid var(--ouro)!important;border-radius:12px!important}
+section.ag{border-left-color:var(--destaque)!important}section.demo{border-left-color:var(--contorno)!important}
+h2 small,.note,em.cue{color:var(--apoio)!important}
+.tag.ed{background:var(--ouro)!important;color:var(--sobre-ouro)!important}.tag.ag{background:var(--destaque)!important;color:var(--fundo)!important}
+code{background:var(--sup2)!important;color:var(--texto);font-family:"JetBrains Mono",monospace}
+details{background:var(--sup2)!important}summary{color:var(--apoio)!important}
+audio{color-scheme:dark}[data-theme="light"] audio{color-scheme:light}
+@media print{html,body{background:#fff!important;color:#000!important}}
+</style></head><script>
+/* tema A0X³: preto é o padrão. Alternativa escondida: tecla M (ou ?tema=claro). A troca sincroniza as duas janelas por localStorage. */
+const TK='sri-tema';
+function temaAtual(){const q=new URLSearchParams(location.search).get('tema');return q==='claro'?'claro':'escuro';}
+let TEMA=temaAtual();
+function TS(p){return p.replace(/^slides\//,'slides-'+TEMA+'/');}
+function aplicaTema(t,salva){TEMA=t;document.documentElement.dataset.theme=(t==='claro'?'light':'dark');
+ if(salva){try{localStorage.setItem(TK,t);}catch(e){}}
+ if(typeof __repinta==='function')__repinta();}
+aplicaTema(TEMA,false);
+window.addEventListener('storage',e=>{if(e.key===TK&&e.newValue&&e.newValue!==TEMA)aplicaTema(e.newValue,false);});
+function wmFix(r){r=r||document.body;if(!r)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>(n.nodeValue.indexOf('A0X³')>=0&&!n.parentNode.closest('script,style,title,.wm-i'))?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);
+ L.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(A0X³)/).forEach(p=>{if(p==='A0X³'){const e=document.createElement('span');e.className='wm-i';e.setAttribute('aria-label','A0X ao cubo');e.innerHTML='A0X<sup aria-hidden="true">3</sup>';f.appendChild(e);}else if(p)f.appendChild(document.createTextNode(p));});n.parentNode.replaceChild(f,n);});}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target&&e.target.tagName==='SELECT'))return;if(e.key==='m'||e.key==='M'){e.preventDefault();aplicaTema(TEMA==='claro'?'escuro':'claro',true);}});
+</script>
+<body><main>
 <p class="top"><a href="index.html">← apresentação</a> · <a href="https://github.com/andreiamaral/pucpr-sri-defesa">repositório</a></p>
-<h1>Roteiro da defesa em dupla</h1>
-<p>Sistemas Robóticos Inteligentes · PPGIa/PUCPR · 09/12/2026. <b>Andrei</b> (verde) fala o problema e o porquê; o <b>agente de voz</b> (laranja) lê a parte técnica que o Andrei preparou e revisou. As perguntas, o Andrei responde sozinho.</p>
-<p class="note">Tempos do Andrei: estimativa por contagem de palavras, não cronometrada. Tempos do agente: duração real do áudio. Áudios provisórios, com voz sintética.</p>
+<h1>Roteiro da defesa em dupla</h1><p class="dupla"><b>Andrei Amaral</b> e <b>A0X³ (agente pessoal do Andrei)</b></p>
+<p>Sistemas Robóticos Inteligentes · PPGIa/PUCPR · 09/12/2026. <b>Andrei</b> (ouro) fala o problema e o porquê; o <b>A0X³</b>, agente pessoal do Andrei (azul), lê a parte técnica que o Andrei preparou e revisou. As perguntas, o Andrei responde sozinho.</p>
+<p class="note">Tempos do Andrei: estimativa por contagem de palavras, não cronometrada. Tempos do A0X³: duração real do áudio. Áudios provisórios, com voz sintética.</p>
 <table><thead><tr><th>bloco</th><th>quem</th><th>parte</th><th>tempo</th></tr></thead><tbody><tr><td><a href="#E1">E1</a></td><td>Andrei</td><td>abertura e pedido de licença</td><td>≈ 1:05</td></tr>
-<tr><td><a href="#A1">A1</a></td><td>Agente</td><td>repositório e ambiente</td><td>áudio 0:57 · 10 min: cortar</td></tr>
+<tr><td><a href="#A1">A1</a></td><td>A0X³</td><td>repositório e ambiente</td><td>áudio 0:50 · 10 min: cortar</td></tr>
 <tr><td><a href="#E1b">E1b</a></td><td>Andrei</td><td>o repositório no GitHub</td><td>≈ 0:45 · 10 min: ≈ 0:30</td></tr>
 <tr><td><a href="#E2">E2</a></td><td>Andrei</td><td>prática 1, Turtlesim</td><td>≈ 0:20</td></tr>
-<tr><td><a href="#A2">A2</a></td><td>Agente</td><td>prática 1, técnico</td><td>áudio 1:04</td></tr>
+<tr><td><a href="#A2">A2</a></td><td>A0X³</td><td>prática 1, técnico</td><td>áudio 0:59</td></tr>
 <tr><td><a href="#E3">E3</a></td><td>Andrei</td><td>prática 2, LiDAR e navegação reativa</td><td>≈ 0:25</td></tr>
-<tr><td><a href="#A3">A3</a></td><td>Agente</td><td>prática 2, técnico</td><td>áudio 1:26 · 10 min: A3c (1:16)</td></tr>
+<tr><td><a href="#A3">A3</a></td><td>A0X³</td><td>prática 2, técnico</td><td>áudio 1:15 · 10 min: A3c (1:05)</td></tr>
 <tr><td><a href="#E4">E4</a></td><td>Andrei</td><td>prática 3, TF2</td><td>≈ 0:20</td></tr>
-<tr><td><a href="#A4">A4</a></td><td>Agente</td><td>prática 3, técnico</td><td>áudio 0:56 · 10 min: E4r (Andrei) no lugar</td></tr>
+<tr><td><a href="#A4">A4</a></td><td>A0X³</td><td>prática 3, técnico</td><td>áudio 0:52 · 10 min: E4r (Andrei) no lugar</td></tr>
 <tr><td><a href="#E5">E5</a></td><td>Andrei</td><td>prática 4, PID, Fuzzy e híbrido</td><td>≈ 0:30</td></tr>
-<tr><td><a href="#A5">A5</a></td><td>Agente</td><td>prática 4, técnico</td><td>áudio 1:34 · 10 min: A5c (1:18)</td></tr>
+<tr><td><a href="#A5">A5</a></td><td>A0X³</td><td>prática 4, técnico</td><td>áudio 1:26 · 10 min: A5c (1:12)</td></tr>
 <tr><td><a href="#E6">E6</a></td><td>Andrei</td><td>prática 5, visão com YOLO</td><td>≈ 0:20</td></tr>
-<tr><td><a href="#A6">A6</a></td><td>Agente</td><td>prática 5, técnico</td><td>áudio 1:04 · 10 min: E6r (Andrei) no lugar</td></tr>
+<tr><td><a href="#A6">A6</a></td><td>A0X³</td><td>prática 5, técnico</td><td>áudio 0:55 · 10 min: E6r (Andrei) no lugar</td></tr>
 <tr><td><a href="#E7">E7</a></td><td>Andrei</td><td>prática 6, Nav2</td><td>≈ 0:25</td></tr>
-<tr><td><a href="#A7">A7</a></td><td>Agente</td><td>prática 6, técnico</td><td>áudio 1:33 · 10 min: A7c (1:19)</td></tr>
+<tr><td><a href="#A7">A7</a></td><td>A0X³</td><td>prática 6, técnico</td><td>áudio 1:27 · 10 min: A7c (1:13)</td></tr>
 <tr><td><a href="#Demo">Demo</a></td><td>Andrei</td><td>demonstração do Nav2 (opcional)</td><td>≈ 1:30 · 10 min: cortar</td></tr>
-<tr><td><a href="#A8">A8</a></td><td>Agente</td><td>limites gerais (reserva)</td><td>áudio 0:34 · só se a demo não rodar</td></tr>
+<tr><td><a href="#A8">A8</a></td><td>A0X³</td><td>limites gerais (reserva)</td><td>áudio 0:31 · só se a demo não rodar</td></tr>
 <tr><td><a href="#E8">E8</a></td><td>Andrei</td><td>fecho: humanoide na logística</td><td>≈ 0:45 · 10 min: ≈ 0:25</td></tr>
 <tr><td><a href="#E9">E9</a></td><td>Andrei</td><td>convite às perguntas</td><td>≈ 0:15</td></tr></tbody></table>
 <section class="ed"><h2 id="E1"><span class="tag ed">E1</span> Andrei — abertura e pedido de licença <small>≈ 1:05 · <a href="index.html#1">slide 1</a></small></h2><p>Bom dia, professor. Eu sou o Andrei, aluno especial aqui em Sistemas Robóticos Inteligentes. A minha linha de pesquisa é robô humanoide em centro logístico: um robô que anda num armazém, enxerga o que está em volta, sabe onde está e chega no lugar certo.</p>
 <p>As seis práticas da disciplina são as peças básicas disso. Nenhuma delas usou um humanoide: foi tudo em simulação, com a tartaruga do turtlesim e o TurtleBot3. Mas cada uma é um pedaço do que um humanoide precisa.</p>
-<p>Hoje eu queria apresentar em dupla com um agente de voz. O repositório já declara que eu usei assistência de inteligência artificial, e eu quis deixar isso visível também na apresentação. Eu falo o problema e o porquê; o agente fala a parte técnica, com números; e as perguntas, eu respondo sozinho.</p>
+<p>Hoje eu queria apresentar em dupla com o A0X, o meu agente pessoal. O repositório já declara que eu usei assistência de inteligência artificial, e eu quis deixar isso visível também na apresentação. Eu falo o problema e o porquê; o A0X fala a parte técnica, com números; e as perguntas, eu respondo sozinho.</p>
 <p>Professor, posso usar o áudio dele para a parte técnica? Se o senhor preferir, eu mesmo leio essas partes.</p>
-<p><em class="cue">(se ele aceitar)</em> Obrigado. Agora meu agente explica.</p></section><section class="ag"><h2 id="A1"><span class="tag ag">A1</span> Agente — repositório e ambiente <small>áudio 0:57 · 10 min: cortar · <a href="index.html#2">slide 2</a></small></h2><p>Obrigado, Andrei. Bom dia, professor.</p>
-<p>Eu sou o agente de voz do Andrei. Vou ler a parte técnica que ele preparou e revisou.</p>
-<p>O repositório tem seis pastas, uma por prática, de zero um a zero seis. Cada pasta tem um README com seis seções: objetivo, desenvolvimento, código-fonte, instruções de execução, resultados e evidências, e discussão.</p>
-<p>Tudo roda em ROS dois Jazzy, sobre Ubuntu vinte e quatro ponto zero quatro, no WSL dois. Os simuladores são turtlesim, Gazebo Harmonic e Webots R dois mil e vinte e cinco a.</p>
-<p>Um aviso antes de começar: todos os resultados são de simulação ou de inferência em imagens. Nada foi executado em robô físico.</p>
-<p>Andrei, a primeira prática.</p><audio controls preload="none" src="audio/A1.mp3"></audio></section><section class="ed"><h2 id="E1b"><span class="tag ed">E1b</span> Andrei — o repositório no GitHub <small>≈ 0:45 · 10 min: ≈ 0:30 · <a href="index.html#3">slide 3</a></small></h2><p>Antes da primeira prática, deixa eu mostrar onde está tudo.</p>
+<p><em class="cue">(se ele aceitar)</em> Obrigado. Agora o A0X, meu agente pessoal, explica.</p></section><section class="ag"><h2 id="A1"><span class="tag ag">A1</span> A0X³ — repositório e ambiente <small>áudio 0:50 · 10 min: cortar · <a href="index.html#2">slide 2</a></small></h2><p>Olá. Eu sou o A0X, o agente do Andrei. Bom dia, professor. Eu vou apresentar a parte técnica, que o Andrei preparou e revisou. O repositório tem seis pastas. Uma para cada prática, de zero um a zero seis. Cada pasta tem um README, com seis seções: objetivo, desenvolvimento, código-fonte, instruções de execução, resultados e evidências, e discussão. Tudo roda em ROS 2, no Ubuntu vinte e quatro ponto zero quatro, dentro do Windows. Os simuladores são três: o turtlesim, o Gazebo Harmonic, e o Webots. Um aviso, antes de começar. Todos os resultados são de simulação, ou de inferência em imagens. Nada foi executado em robô físico. Andrei, a primeira prática.</p><audio controls preload="none" src="audio/A1.mp3"></audio></section><section class="ed"><h2 id="E1b"><span class="tag ed">E1b</span> Andrei — o repositório no GitHub <small>≈ 0:45 · 10 min: ≈ 0:30 · <a href="index.html#3">slide 3</a></small></h2><p>Antes da primeira prática, deixa eu mostrar onde está tudo.</p>
 <p>Este é o repositório no GitHub. O link está na tela e fica disponível para o senhor.</p>
 <p>Aqui, o README principal, com a tabela das seis práticas e o link de cada uma.</p>
 <p><em class="cue">(clica em <code>atividades/</code>)</em> Na pasta atividades tem uma pasta por prática, de zero um a zero seis, cada uma com o seu README.</p>
 <p><em class="cue">(volta e clica em <code>evidencias/</code>)</em> E na pasta evidencias ficam os registros das execuções, como o relatório da missão do Nav dois.</p>
 <p>Agora, a primeira prática.</p></section><section class="ed"><h2 id="E2"><span class="tag ed">E2</span> Andrei — prática 1, Turtlesim <small>≈ 0:20 · <a href="index.html#4">slide 4</a></small></h2><p>A primeira prática é o &quot;olá mundo&quot; da robótica: fazer a tartaruga andar sozinha. Primeiro desenhar um quadrado, depois ir até um ponto que eu escolho.</p>
 <p>No humanoide é a mesma ideia de &quot;saber onde estou e ir até o alvo&quot;, só que aqui num mundo de duas dimensões e sem obstáculo.</p>
-<p>Como funciona por dentro?</p></section><section class="ag"><h2 id="A2"><span class="tag ag">A2</span> Agente — prática 1, técnico <small>áudio 1:04 · <a href="index.html#5">slide 5</a></small></h2><p>Entrada: o tópico de pose do turtlesim, com posição e orientação.</p>
+<p>Como funciona por dentro?</p></section><section class="ag"><h2 id="A2"><span class="tag ag">A2</span> A0X³ — prática 1, técnico <small>áudio 0:59 · <a href="index.html#5">slide 5</a></small></h2><p>Entrada: o tópico de pose do turtlesim, com a posição e a orientação.</p>
 <p>Processamento: o nó position controller calcula a distância e o erro de rumo até o alvo.</p>
-<p>O controle é proporcional, não é um PID completo.</p>
+<p>O controle é proporcional. Não é um PID completo.</p>
 <p>O comando angular é seis vezes o erro de rumo, limitado a três.</p>
 <p>O comando linear é um vírgula cinco vezes a distância, limitado a dois.</p>
 <p>E a tartaruga só anda para a frente quando o erro de rumo é menor que zero vírgula zero oito radiano.</p>
-<p>Saída: mensagens Twist de velocidade.</p>
-<p>Medida: a chegada vale quando a distância fica abaixo de zero vírgula zero cinco. Os erros finais foram zero vírgula zero quatro seis seis um e zero vírgula zero quatro seis nove um, em unidades do turtlesim.</p>
-<p>Limitação: não há obstáculos, e a chegada depende da tolerância, não de acertar o ponto exato.</p>
+<p>Saída: mensagens Twist, de velocidade.</p>
+<p>Medida: a chegada vale quando a distância fica abaixo de zero vírgula zero cinco. Os erros finais foram zero vírgula zero quatro seis seis um, e zero vírgula zero quatro seis nove um, em unidades do turtlesim.</p>
+<p>Limitação: não há obstáculos. E a chegada depende da tolerância, não de acertar o ponto exato.</p>
 <p>Andrei, agora o sensor.</p><audio controls preload="none" src="audio/A2.mp3"></audio></section><section class="ed"><h2 id="E3"><span class="tag ed">E3</span> Andrei — prática 2, LiDAR e navegação reativa <small>≈ 0:25 · <a href="index.html#6">slide 6</a></small></h2><p>Na segunda prática o robô passa a &quot;ver&quot;. O LiDAR é um sensor que gira e mede a distância em volta, como um radar de luz.</p>
 <p>O desafio foi duplo: transformar essas distâncias num desenho do ambiente e fazer o robô desviar de obstáculo sozinho.</p>
 <p>Num armazém é isso que impede o robô de bater numa prateleira ou numa pessoa.</p>
-<p>Agente, como você fez a conversão?</p></section><section class="ag"><h2 id="A3"><span class="tag ag">A3</span> Agente — prática 2, técnico <small>áudio 1:26 · 10 min: A3c (1:16) · <a href="index.html#7">slide 7</a></small></h2><p>Entrada: mensagens LaserScan. No registro, vinte varreduras de setecentos e vinte feixes.</p>
-<p>Processamento: para cada feixe, o ângulo é o ângulo mínimo mais o índice vezes o incremento. Depois, x igual a r cosseno de teta, e y igual a r seno de teta.</p>
+<p>A0X, como você fez a conversão?</p></section><section class="ag"><h2 id="A3"><span class="tag ag">A3</span> A0X³ — prática 2, técnico <small>áudio 1:15 · 10 min: A3c (1:05) · <a href="index.html#7">slide 7</a></small></h2><p>Entrada: mensagens LaserScan. No registro, são vinte varreduras, de setecentos e vinte feixes.</p>
+<p>Processamento: para cada feixe, o ângulo é o ângulo mínimo, mais o índice vezes o incremento. Depois, x é igual a r vezes o cosseno de teta. E y é igual a r vezes o seno de teta.</p>
 <p>Leituras inválidas, infinitas ou fora do alcance saem do gráfico. Sobraram seiscentos e trinta e quatro pontos válidos.</p>
 <p>Na navegação reativa, o TurtleBot3 Burger roda no Webots. O scan é dividido em três setores: frente, esquerda e direita.</p>
 <p>Se a frente fica a menos de zero vírgula seis metro, o robô gira para o lado mais livre. Ele só volta a andar quando a frente passa de zero vírgula oitenta e cinco metro. Essa diferença evita que ele fique alternando.</p>
 <p>Saída: velocidade de zero vírgula quinze metro por segundo em linha reta, e zero durante o giro.</p>
-<p>Medida: cinco cenários registrados, inclusive perda do sensor. Sem scan novo por meio segundo, o robô para.</p>
-<p>Limitação: são dois experimentos em simuladores diferentes, e não há planejamento de rota.</p>
-<p>Andrei, a terceira.</p><audio controls preload="none" src="audio/A3.mp3"></audio><details><summary>Versão curta A3c (áudio 1:16), para a apresentação de 10 min</summary><p>Entrada: mensagens LaserScan. No registro, vinte varreduras de setecentos e vinte feixes.</p>
-<p>Processamento: para cada feixe, o ângulo é o ângulo mínimo mais o índice vezes o incremento. Depois, x igual a r cosseno de teta, e y igual a r seno de teta.</p>
+<p>Medida: cinco cenários registrados, inclusive a perda do sensor. Sem scan novo por meio segundo, o robô para.</p>
+<p>Limitação: são dois experimentos, em simuladores diferentes. E não há planejamento de rota.</p>
+<p>Andrei, a terceira.</p><audio controls preload="none" src="audio/A3.mp3"></audio><details><summary>Versão curta A3c (áudio 1:05), para a apresentação de 10 min</summary><p>Entrada: mensagens LaserScan. No registro, são vinte varreduras, de setecentos e vinte feixes.</p>
+<p>Processamento: para cada feixe, o ângulo é o ângulo mínimo, mais o índice vezes o incremento. Depois, x é igual a r vezes o cosseno de teta. E y é igual a r vezes o seno de teta.</p>
 <p>Leituras inválidas, infinitas ou fora do alcance saem do gráfico. Sobraram seiscentos e trinta e quatro pontos válidos.</p>
 <p>Na navegação reativa, o TurtleBot3 Burger roda no Webots. O scan é dividido em três setores: frente, esquerda e direita.</p>
 <p>Se a frente fica a menos de zero vírgula seis metro, o robô gira para o lado mais livre. Ele só volta a andar quando a frente passa de zero vírgula oitenta e cinco metro. Essa diferença evita que ele fique alternando.</p>
 <p>Saída: velocidade de zero vírgula quinze metro por segundo em linha reta, e zero durante o giro.</p>
-<p>Limitação: são dois experimentos em simuladores diferentes, e não há planejamento de rota.</p>
+<p>Limitação: são dois experimentos, em simuladores diferentes. E não há planejamento de rota.</p>
 <p>Andrei, a terceira.</p><audio controls preload="none" src="audio/A3c.mp3"></audio></details></section><section class="ed"><h2 id="E4"><span class="tag ed">E4</span> Andrei — prática 3, TF2 <small>≈ 0:20 · <a href="index.html#8">slide 8</a></small></h2><p>A terceira prática é sobre referenciais. O sensor mede a partir dele mesmo, mas eu quero tudo num mapa só.</p>
 <p>Num humanoide isso é ainda mais importante: a câmera está na cabeça, a cabeça gira, o corpo anda. Sem converter tudo para um referencial comum, o robô se perde.</p>
-<p>Agente, como ficou o mapa?</p></section><section class="ag"><h2 id="A4"><span class="tag ag">A4</span> Agente — prática 3, técnico <small>áudio 0:56 · 10 min: E4r (Andrei) no lugar · <a href="index.html#9">slide 9</a></small></h2><p>Entrada: o scan do LiDAR e a árvore de transformações do TF dois.</p>
-<p>Processamento: o nó map collector consulta a transformação do frame do sensor para o frame odom, no instante exato em que o scan foi medido. Se não existe transformação naquele instante, o scan é descartado e a falha fica registrada.</p>
-<p>Saída: uma nuvem de pontos acumulada no frame odom.</p>
-<p>Medida: cento e sessenta e oito consultas de TF em três poses. No percurso, trezentos e sessenta e três scans, cento e oito mil, oitocentos e quarenta e dois pontos, e quatro vírgula seis cinco metros percorridos.</p>
-<p>Limitação: o frame odom acumula deriva. Isso não é SLAM, e a pose verdadeira do simulador serve só para avaliar.</p>
+<p>A0X, como ficou o mapa?</p></section><section class="ag"><h2 id="A4"><span class="tag ag">A4</span> A0X³ — prática 3, técnico <small>áudio 0:52 · 10 min: E4r (Andrei) no lugar · <a href="index.html#9">slide 9</a></small></h2><p>Entrada: o scan do LiDAR, e a árvore de transformações do TF2.</p>
+<p>Processamento: o nó map collector consulta a transformação do frame do sensor para o frame odom, no instante exato em que o scan foi medido. Se não existe transformação naquele instante, o scan é descartado, e a falha fica registrada.</p>
+<p>Saída: uma nuvem de pontos, acumulada no frame odom.</p>
+<p>Medida: cento e sessenta e oito consultas de TF, em três poses. No percurso, foram trezentos e sessenta e três scans, cento e oito mil, oitocentos e quarenta e dois pontos, e quatro vírgula seis cinco metros percorridos.</p>
+<p>Limitação: o frame odom acumula deriva. Isso não é SLAM. E a pose verdadeira do simulador serve só para avaliar.</p>
 <p>Andrei, agora o controle.</p><audio controls preload="none" src="audio/A4.mp3"></audio><details><summary>E4r — resumo da prática 3 (Andrei), na versão de 10 min, no lugar do A4</summary><p>Resumindo: cento e sessenta e oito consultas de TF, trezentos e sessenta e três scans e mais de cento e oito mil pontos no frame odom. Não é SLAM: o odom tem deriva. Agora, o controle.</p></details></section><section class="ed"><h2 id="E5"><span class="tag ed">E5</span> Andrei — prática 4, PID, Fuzzy e híbrido <small>≈ 0:30 · <a href="index.html#10">slide 10</a></small></h2><p>A quarta prática é sobre como o robô decide a velocidade para chegar num ponto. Eu fiz três jeitos.</p>
 <p>O PID, que é o controle clássico de engenharia. O Fuzzy, que usa regras parecidas com as nossas, tipo &quot;se está longe, vai rápido&quot;. E um híbrido, que usa o PID no caminho livre e troca para o Fuzzy quando aparece obstáculo.</p>
 <p>Num centro logístico, o robô precisa das duas coisas: precisão para chegar e reação para desviar.</p>
-<p>Agente, os detalhes.</p></section><section class="ag"><h2 id="A5"><span class="tag ag">A5</span> Agente — prática 4, técnico <small>áudio 1:34 · 10 min: A5c (1:18) · <a href="index.html#11">slide 11</a></small></h2><p>Entrada: odometria das rodas e o LiDAR, no Webots.</p>
-<p>O PID linear usa ganho proporcional zero vírgula oito, integral zero vírgula zero três e derivativo zero vírgula zero oito. O angular usa dois vírgula dois, zero vírgula zero cinco e zero vírgula quinze.</p>
-<p>A derivada é filtrada, com constante de tempo de zero vírgula doze segundo, e há anti-windup para o integral não acumular quando a saída satura.</p>
-<p>O Fuzzy é do tipo Mamdani: implicação pelo mínimo, agregação pelo máximo e defuzzificação pelo centroide.</p>
-<p>O híbrido troca do PID para o desvio quando a frente fica a menos de zero vírgula sessenta e cinco metro e o corredor está bloqueado, ou em emergência, abaixo de zero vírgula vinte e oito metro. Volta para o PID acima de zero vírgula oitenta e cinco metro, com o corredor livre.</p>
-<p>Medida: cento e sessenta verificações no PID, duzentas e catorze no Fuzzy e duzentas e quarenta e duas no híbrido, todas aprovadas. Erros finais entre dois vírgula sete e dois vírgula oito centímetros no PID, por volta de dois vírgula oito no Fuzzy, e entre três vírgula três e três vírgula cinco no híbrido.</p>
+<p>A0X, os detalhes.</p></section><section class="ag"><h2 id="A5"><span class="tag ag">A5</span> A0X³ — prática 4, técnico <small>áudio 1:26 · 10 min: A5c (1:12) · <a href="index.html#11">slide 11</a></small></h2><p>Entrada: a odometria das rodas e o LiDAR, no Webots.</p>
+<p>O PID linear usa ganho proporcional zero vírgula oito, integral zero vírgula zero três, e derivativo zero vírgula zero oito. O angular usa dois vírgula dois, zero vírgula zero cinco, e zero vírgula quinze.</p>
+<p>A derivada é filtrada, com constante de tempo de zero vírgula doze segundo. E há anti-windup, para o integral não acumular quando a saída satura.</p>
+<p>O Fuzzy é do tipo Mamdani: implicação pelo mínimo, agregação pelo máximo, e defuzzificação pelo centroide.</p>
+<p>O híbrido troca do PID para o desvio quando a frente fica a menos de zero vírgula sessenta e cinco metro, e o corredor está bloqueado. Ou em emergência, abaixo de zero vírgula vinte e oito metro. Ele volta para o PID acima de zero vírgula oitenta e cinco metro, com o corredor livre.</p>
+<p>Medida: cento e sessenta verificações no PID, duzentas e catorze no Fuzzy, e duzentas e quarenta e duas no híbrido. Todas aprovadas. Os erros finais ficaram entre dois vírgula sete e dois vírgula oito centímetros no PID, por volta de dois vírgula oito no Fuzzy, e entre três vírgula três e três vírgula cinco no híbrido.</p>
 <p>Limitação: chegar perto do alvo não prova que um controlador é melhor que o outro. E o Fuzzy dos slides, em MATLAB, não foi reproduzido.</p>
-<p>Andrei, a visão.</p><audio controls preload="none" src="audio/A5.mp3"></audio><details><summary>Versão curta A5c (áudio 1:18), para a apresentação de 10 min</summary><p>Entrada: odometria das rodas e o LiDAR, no Webots.</p>
-<p>A derivada é filtrada, com constante de tempo de zero vírgula doze segundo, e há anti-windup para o integral não acumular quando a saída satura.</p>
-<p>O Fuzzy é do tipo Mamdani: implicação pelo mínimo, agregação pelo máximo e defuzzificação pelo centroide.</p>
-<p>O híbrido troca do PID para o desvio quando a frente fica a menos de zero vírgula sessenta e cinco metro e o corredor está bloqueado, ou em emergência, abaixo de zero vírgula vinte e oito metro. Volta para o PID acima de zero vírgula oitenta e cinco metro, com o corredor livre.</p>
-<p>Medida: cento e sessenta verificações no PID, duzentas e catorze no Fuzzy e duzentas e quarenta e duas no híbrido, todas aprovadas. Erros finais entre dois vírgula sete e dois vírgula oito centímetros no PID, por volta de dois vírgula oito no Fuzzy, e entre três vírgula três e três vírgula cinco no híbrido.</p>
+<p>Andrei, a visão.</p><audio controls preload="none" src="audio/A5.mp3"></audio><details><summary>Versão curta A5c (áudio 1:12), para a apresentação de 10 min</summary><p>Entrada: a odometria das rodas e o LiDAR, no Webots.</p>
+<p>A derivada é filtrada, com constante de tempo de zero vírgula doze segundo. E há anti-windup, para o integral não acumular quando a saída satura.</p>
+<p>O Fuzzy é do tipo Mamdani: implicação pelo mínimo, agregação pelo máximo, e defuzzificação pelo centroide.</p>
+<p>O híbrido troca do PID para o desvio quando a frente fica a menos de zero vírgula sessenta e cinco metro, e o corredor está bloqueado. Ou em emergência, abaixo de zero vírgula vinte e oito metro. Ele volta para o PID acima de zero vírgula oitenta e cinco metro, com o corredor livre.</p>
+<p>Medida: cento e sessenta verificações no PID, duzentas e catorze no Fuzzy, e duzentas e quarenta e duas no híbrido. Todas aprovadas. Os erros finais ficaram entre dois vírgula sete e dois vírgula oito centímetros no PID, por volta de dois vírgula oito no Fuzzy, e entre três vírgula três e três vírgula cinco no híbrido.</p>
 <p>Limitação: chegar perto do alvo não prova que um controlador é melhor que o outro. E o Fuzzy dos slides, em MATLAB, não foi reproduzido.</p>
 <p>Andrei, a visão.</p><audio controls preload="none" src="audio/A5c.mp3"></audio></details></section><section class="ed"><h2 id="E6"><span class="tag ed">E6</span> Andrei — prática 5, visão com YOLO <small>≈ 0:20 · <a href="index.html#12">slide 12</a></small></h2><p>Na quinta prática o robô aprende a reconhecer objetos numa imagem.</p>
 <p>Eu usei o YOLO e treinei com um conjunto público de imagens de equipamento de proteção em obra. Num armazém, é a base para o robô reconhecer o que está ao redor dele.</p>
-<p>Agente, como foi o treino?</p></section><section class="ag"><h2 id="A6"><span class="tag ag">A6</span> Agente — prática 5, técnico <small>áudio 1:04 · 10 min: E6r (Andrei) no lugar · <a href="index.html#13">slide 13</a></small></h2><p>O modelo é o YOLO doze n, pré-treinado, ajustado por vinte épocas no conjunto Construction PPE, com onze classes.</p>
-<p>A avaliação usou cento e quarenta e uma imagens separadas do treino.</p>
-<p>Com confiança mínima de zero vírgula vinte e cinco, foram oitocentas e sessenta e três detecções corretas, trezentas e dezesseis falsas e trezentos e oitenta e oito objetos não detectados.</p>
+<p>A0X, como foi o treino?</p></section><section class="ag"><h2 id="A6"><span class="tag ag">A6</span> A0X³ — prática 5, técnico <small>áudio 0:55 · 10 min: E6r (Andrei) no lugar · <a href="index.html#13">slide 13</a></small></h2><p>O modelo é o YOLO12n, pré-treinado, e ajustado por vinte épocas no conjunto Construction PPE, com onze classes.</p>
+<p>A avaliação usou cento e quarenta e uma imagens, separadas do treino.</p>
+<p>Com confiança mínima de zero vírgula vinte e cinco, foram oitocentas e sessenta e três detecções corretas, trezentas e dezesseis falsas, e trezentos e oitenta e oito objetos não detectados.</p>
 <p>Isso dá precisão de setenta e três vírgula vinte por cento, recall de sessenta e oito vírgula noventa e oito por cento, e F1 de setenta e um vírgula zero três por cento.</p>
-<p>Depois, o modelo foi ligado ao ROS dois. Doze imagens foram publicadas num tópico, o detector rodou em outro processo, na GPU, e devolveu setenta e oito caixas. As doze verificações passaram.</p>
-<p>Limitação: são imagens paradas, sem câmera ao vivo e sem medir distância.</p>
+<p>Depois, o modelo foi ligado ao ROS 2. Doze imagens foram publicadas num tópico. O detector rodou em outro processo, na placa de vídeo, e devolveu setenta e oito caixas. As doze verificações passaram.</p>
+<p>Limitação: são imagens paradas, sem câmera ao vivo, e sem medir distância.</p>
 <p>Andrei, a última prática.</p><audio controls preload="none" src="audio/A6.mp3"></audio><details><summary>E6r — resumo da prática 5 (Andrei), na versão de 10 min, no lugar do A6</summary><p>Resumindo: YOLO doze n ajustado por vinte épocas; precisão de setenta e três por cento e recall de sessenta e nove. No ROS dois, doze imagens, setenta e oito caixas, na GPU. São imagens paradas, sem câmera ao vivo. Agora, a última prática.</p></details></section><section class="ed"><h2 id="E7"><span class="tag ed">E7</span> Andrei — prática 6, Nav2 <small>≈ 0:25 · <a href="index.html#14">slide 14</a></small></h2><p>A sexta prática junta tudo. O robô recebe quatro destinos e vai em cada um, um de cada vez, só passando para o próximo quando chega de verdade no anterior.</p>
 <p>É exatamente o que um robô faz num armazém: vai até a prateleira, confirma que chegou, e segue para a próxima.</p>
-<p>Agente, como você garantiu que ele chegou?</p></section><section class="ag"><h2 id="A7"><span class="tag ag">A7</span> Agente — prática 6, técnico <small>áudio 1:33 · 10 min: A7c (1:19) · <a href="index.html#15">slide 15</a></small></h2><p>Ambiente: Gazebo Harmonic com o TurtleBot3 Burger. O mapa foi gerado da geometria conhecida do mundo, e o AMCL faz a localização.</p>
-<p>O nó de missão usa a ação Navigate To Pose do Nav dois, com uma meta ativa por vez. Antes da primeira meta, ele espera o bt navigator ficar ativo.</p>
-<p>Uma meta só conta como concluída com três condições: a ação retorna sucesso, a posição medida fica a até vinte e dois centímetros do alvo, e essa posição tem menos de um segundo de idade.</p>
+<p>A0X, como você garantiu que ele chegou?</p></section><section class="ag"><h2 id="A7"><span class="tag ag">A7</span> A0X³ — prática 6, técnico <small>áudio 1:27 · 10 min: A7c (1:13) · <a href="index.html#15">slide 15</a></small></h2><p>Ambiente: o Gazebo Harmonic, com o TurtleBot3 Burger. O mapa foi gerado da geometria conhecida do mundo. E a localização é feita pelo AMCL.</p>
+<p>O nó de missão usa a ação NavigateToPose, do Nav2, com uma meta ativa por vez. Antes da primeira meta, ele espera o navegador de comportamento ficar ativo.</p>
+<p>Uma meta só conta como concluída com três condições. A ação retorna sucesso. A posição medida fica a até vinte e dois centímetros do alvo. E essa posição tem menos de um segundo de idade.</p>
 <p>As metas são os quatro cantos de um quadrado de três metros.</p>
-<p>Medida: os erros pela localização foram quatro vírgula cinquenta e cinco, doze vírgula doze, onze vírgula oitenta e seis e quatro vírgula zero um centímetros. Pela pose do Gazebo, usada só como régua: quatro vírgula trinta e quatro, oito vírgula trinta e cinco, treze vírgula sessenta e dois e nove vírgula trinta e três centímetros. Dezesseis de dezesseis critérios aprovados, num percurso de doze vírgula três quatro metros.</p>
-<p>As tentativas que falharam ficaram registradas no repositório: um erro no caminho do mapa, uma meta rejeitada antes de o Nav dois estar ativo, e depois a inclusão do controle de idade da pose.</p>
+<p>Medida: os erros pela localização foram quatro vírgula cinquenta e cinco, doze vírgula doze, onze vírgula oitenta e seis, e quatro vírgula zero um centímetros. Pela pose do Gazebo, usada só como régua, foram quatro vírgula trinta e quatro, oito vírgula trinta e cinco, treze vírgula sessenta e dois, e nove vírgula trinta e três centímetros. Dezesseis de dezesseis critérios aprovados, num percurso de doze vírgula três quatro metros.</p>
+<p>As tentativas que falharam ficaram registradas no repositório: um erro no caminho do mapa, uma meta rejeitada antes de o Nav2 estar ativo, e depois a inclusão do controle de idade da pose.</p>
 <p>Limitação: o mapa é conhecido, não houve SLAM, e o cenário é determinístico.</p>
-<p>Andrei.</p><audio controls preload="none" src="audio/A7.mp3"></audio><details><summary>Versão curta A7c (áudio 1:19), para a apresentação de 10 min</summary><p>Ambiente: Gazebo Harmonic com o TurtleBot3 Burger. O mapa foi gerado da geometria conhecida do mundo, e o AMCL faz a localização.</p>
-<p>O nó de missão usa a ação Navigate To Pose do Nav dois, com uma meta ativa por vez. Antes da primeira meta, ele espera o bt navigator ficar ativo.</p>
-<p>Uma meta só conta como concluída com três condições: a ação retorna sucesso, a posição medida fica a até vinte e dois centímetros do alvo, e essa posição tem menos de um segundo de idade.</p>
+<p>Andrei.</p><audio controls preload="none" src="audio/A7.mp3"></audio><details><summary>Versão curta A7c (áudio 1:13), para a apresentação de 10 min</summary><p>Ambiente: o Gazebo Harmonic, com o TurtleBot3 Burger. O mapa foi gerado da geometria conhecida do mundo. E a localização é feita pelo AMCL.</p>
+<p>O nó de missão usa a ação NavigateToPose, do Nav2, com uma meta ativa por vez. Antes da primeira meta, ele espera o navegador de comportamento ficar ativo.</p>
+<p>Uma meta só conta como concluída com três condições. A ação retorna sucesso. A posição medida fica a até vinte e dois centímetros do alvo. E essa posição tem menos de um segundo de idade.</p>
 <p>As metas são os quatro cantos de um quadrado de três metros.</p>
-<p>Medida: os erros pela localização foram quatro vírgula cinquenta e cinco, doze vírgula doze, onze vírgula oitenta e seis e quatro vírgula zero um centímetros. Pela pose do Gazebo, usada só como régua: quatro vírgula trinta e quatro, oito vírgula trinta e cinco, treze vírgula sessenta e dois e nove vírgula trinta e três centímetros. Dezesseis de dezesseis critérios aprovados, num percurso de doze vírgula três quatro metros.</p>
+<p>Medida: os erros pela localização foram quatro vírgula cinquenta e cinco, doze vírgula doze, onze vírgula oitenta e seis, e quatro vírgula zero um centímetros. Pela pose do Gazebo, usada só como régua, foram quatro vírgula trinta e quatro, oito vírgula trinta e cinco, treze vírgula sessenta e dois, e nove vírgula trinta e três centímetros. Dezesseis de dezesseis critérios aprovados, num percurso de doze vírgula três quatro metros.</p>
 <p>Limitação: o mapa é conhecido, não houve SLAM, e o cenário é determinístico.</p>
-<p>Andrei.</p><audio controls preload="none" src="audio/A7c.mp3"></audio></details></section><section class="demo"><h2 id="DEMO"><span class="tag ed">Demo</span> Andrei — demonstração do Nav2 (opcional) <small>≈ 1:30 · 10 min: cortar · <a href="index.html#16">slide 16</a></small></h2><p>Só se o ambiente rodar na hora: <code>bash atividades/06_nav2/run.sh</code>. Sem demo, toca o A8.</p></section><section class="ag"><h2 id="A8"><span class="tag ag">A8</span> Agente — limites gerais (reserva) <small>áudio 0:34 · só se a demo não rodar · <a href="index.html#16">slide 16</a></small></h2><p>Para fechar a parte técnica, três limites valem para tudo.</p>
-<p>Primeiro: é simulação. Num robô real há ruído, atraso e deslizamento, e as tolerâncias não se transferem direto.</p>
+<p>Andrei.</p><audio controls preload="none" src="audio/A7c.mp3"></audio></details></section><section class="demo"><h2 id="DEMO"><span class="tag ed">Demo</span> Andrei — demonstração do Nav2 (opcional) <small>≈ 1:30 · 10 min: cortar · <a href="index.html#16">slide 16</a></small></h2><p>Só se o ambiente rodar na hora: <code>bash atividades/06_nav2/run.sh</code>. Sem demo, toca o A8.</p></section><section class="ag"><h2 id="A8"><span class="tag ag">A8</span> A0X³ — limites gerais (reserva) <small>áudio 0:31 · só se a demo não rodar · <a href="index.html#16">slide 16</a></small></h2><p>Para fechar a parte técnica, três limites valem para tudo.</p>
+<p>Primeiro: é simulação. Num robô real, há ruído, atraso e deslizamento. E as tolerâncias não se transferem direto.</p>
 <p>Segundo: nenhum mapa foi feito por SLAM.</p>
-<p>Terceiro: a integração contínua, no GitHub Actions, cobre só a estrutura e os testes do sequenciamento. A simulação e a GPU foram verificadas localmente.</p>
+<p>Terceiro: a integração contínua, no GitHub Actions, cobre só a estrutura e os testes do sequenciamento. A simulação e a placa de vídeo foram verificadas localmente.</p>
 <p>Andrei, com você.</p><audio controls preload="none" src="audio/A8.mp3"></audio></section><section class="ed"><h2 id="E8"><span class="tag ed">E8</span> Andrei — fecho: humanoide na logística <small>≈ 0:45 · 10 min: ≈ 0:25 · <a href="index.html#17">slide 17</a></small></h2><p>Então, juntando: pose e alvo, sensor, referenciais, controle, visão e navegação. São as seis peças que um humanoide vai precisar num centro logístico.</p>
 <p>O que eu fiz aqui foi montar e testar cada peça em simulação, com medida e com as falhas registradas. O próximo passo, na minha pesquisa, é levar isso para um corpo humanoide e, um dia, para o robô real, onde os números vão mudar.</p>
-<p>Usei inteligência artificial para me ajudar a construir e a apresentar, e está declarado no repositório. O link do repositório está na tela. Mas as decisões e a defesa são minhas.</p></section><section class="ed"><h2 id="E9"><span class="tag ed">E9</span> Andrei — convite às perguntas <small>≈ 0:15 · <a href="index.html#18">slide 18</a></small></h2><p>Agora eu desligo o agente. O link continua na tela: github ponto com, barra andreiamaral, barra pucpr-sri-defesa. As perguntas, eu respondo. Se quiser, posso rodar alguma parte ou mudar um parâmetro ao vivo.</p></section>
-</main></body></html>
+<p>Usei inteligência artificial para me ajudar a construir e a apresentar, e está declarado no repositório. O link do repositório está na tela. Mas as decisões e a defesa são minhas.</p></section><section class="ed"><h2 id="E9"><span class="tag ed">E9</span> Andrei — convite às perguntas <small>≈ 0:15 · <a href="index.html#18">slide 18</a></small></h2><p>Agora eu desligo o A0X. O link continua na tela: github ponto com, barra andreiamaral, barra pucpr-sri-defesa. As perguntas, eu respondo. Se quiser, posso rodar alguma parte ou mudar um parâmetro ao vivo.</p></section>
+</main><script>aplicaTema(TEMA,false);wmFix();</script>
+</body></html>
