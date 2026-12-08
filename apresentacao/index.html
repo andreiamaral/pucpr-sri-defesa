@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Defesa SRI — PPGIa/PUCPR — 09/12/2026 · Andrei Amaral</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1220;color:#e2e8f0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#stage{position:fixed;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#stage img{max-width:100%;max-height:100%;aspect-ratio:16/9;background:#fff;box-shadow:0 0 0 1px #1e293b}
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#111827;border-top:1px solid #1f2937;font-size:15px}
+#bar button,#bar a{font:inherit;color:#e2e8f0;background:#1f2937;border:1px solid #334155;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+#bar button:hover,#bar a:hover{background:#334155}
+#bar .play{background:#b45309;border-color:#b45309;color:#fff;font-weight:600}
+#bar .play.on{background:#7c2d12}
+#info{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#info b{color:#5eead4}#info .ag{color:#fbbf24}
+.sp{flex:1}#num{font-variant-numeric:tabular-nums;color:#94a3b8}
+#prog{position:fixed;left:0;bottom:56px;height:3px;background:#0f766e;transition:width .2s}
+.hide{display:none!important}
+body.full #bar{opacity:0;transition:opacity .3s}body.full #bar:hover{opacity:1}
+body.full #stage{inset:0}
+@media (max-width:760px){#bar{font-size:13px;gap:6px;padding:0 6px}#bar .opt{display:none}}
+</style></head><body>
+<div id="stage" title="Clique: avança (no quarto esquerdo, volta)"><img id="img" src="slides/slide-01.webp" alt="Slide 1: Peças de um robô humanoide para centros logísticos"></div>
+<div id="prog"></div>
+<div id="bar">
+<button id="prev" title="Anterior (←)">◀</button><button id="next" title="Próximo (→)">▶</button>
+<span id="num">1 / 18</span><span id="info"></span><span class="sp"></span>
+<button id="play" class="play hide" title="Tocar o áudio do agente (P ou espaço)"></button>
+<button id="playShort" class="play hide" title="Versão curta (C)"></button>
+<button id="fs" title="Tela cheia (F)">⛶ tela cheia</button>
+<a class="opt" href="roteiro.html">roteiro</a>
+<a class="opt" href="https://github.com/andreiamaral/pucpr-sri-defesa">repositório</a>
+</div>
+<audio id="au" preload="none"></audio>
+<noscript><p style="padding:1em">Sem JavaScript: os slides estão em <a href="slides/">slides/</a>, os áudios em <a href="audio/">audio/</a> e o roteiro em <a href="roteiro.html">roteiro.html</a>.</p></noscript>
+<script>
+const S=[{"n": 1, "img": "slides/slide-01.webp", "alt": "Slide 1: Peças de um robô humanoide para centros logísticos", "bloco": "E1", "quem": "Andrei", "audio": null}, {"n": 2, "img": "slides/slide-02.webp", "alt": "Slide 2: Um repositório, seis práticas, tudo em simulação", "bloco": "A1", "quem": "Agente", "audio": {"id": "A1", "src": "audio/A1.mp3", "dur": "0:57", "short": null}}, {"n": 3, "img": "slides/slide-03.webp", "alt": "Slide 3: Tudo está no GitHub", "bloco": "E1b", "quem": "Andrei", "audio": null}, {"n": 4, "img": "slides/slide-04.webp", "alt": "Slide 4: Saber onde estou e ir até o alvo", "bloco": "E2", "quem": "Andrei", "audio": null}, {"n": 5, "img": "slides/slide-05.webp", "alt": "Slide 5: Controle proporcional: chega com distância ≤ 0,05", "bloco": "A2", "quem": "Agente", "audio": {"id": "A2", "src": "audio/A2.mp3", "dur": "1:04", "short": null}}, {"n": 6, "img": "slides/slide-06.webp", "alt": "Slide 6: O robô passa a ver: LiDAR e desvio de obstáculo", "bloco": "E3", "quem": "Andrei", "audio": null}, {"n": 7, "img": "slides/slide-07.webp", "alt": "Slide 7: LiDAR em XY e desvio por três setores", "bloco": "A3", "quem": "Agente", "audio": {"id": "A3", "src": "audio/A3.mp3", "dur": "1:26", "short": {"id": "A3c", "src": "audio/A3c.mp3", "dur": "1:16"}}}, {"n": 8, "img": "slides/slide-08.webp", "alt": "Slide 8: Um referencial comum para tudo que o robô mede", "bloco": "E4", "quem": "Andrei", "audio": null}, {"n": 9, "img": "slides/slide-09.webp", "alt": "Slide 9: Mapa em odom, no instante de cada scan", "bloco": "A4", "quem": "Agente", "audio": {"id": "A4", "src": "audio/A4.mp3", "dur": "0:56", "short": null}}, {"n": 10, "img": "slides/slide-10.webp", "alt": "Slide 10: Três jeitos de decidir a velocidade", "bloco": "E5", "quem": "Andrei", "audio": null}, {"n": 11, "img": "slides/slide-11.webp", "alt": "Slide 11: PID, Fuzzy Mamdani e híbrido com histerese", "bloco": "A5", "quem": "Agente", "audio": {"id": "A5", "src": "audio/A5.mp3", "dur": "1:34", "short": {"id": "A5c", "src": "audio/A5c.mp3", "dur": "1:18"}}}, {"n": 12, "img": "slides/slide-12.webp", "alt": "Slide 12: Reconhecer o que está em volta", "bloco": "E6", "quem": "Andrei", "audio": null}, {"n": 13, "img": "slides/slide-13.webp", "alt": "Slide 13: YOLO12n: 73,20 % de precisão no teste retido", "bloco": "A6", "quem": "Agente", "audio": {"id": "A6", "src": "audio/A6.mp3", "dur": "1:04", "short": null}}, {"n": 14, "img": "slides/slide-14.webp", "alt": "Slide 14: Quatro destinos, um de cada vez", "bloco": "E7", "quem": "Andrei", "audio": null}, {"n": 15, "img": "slides/slide-15.webp", "alt": "Slide 15: 16 de 16 critérios: as quatro metas confirmadas", "bloco": "A7", "quem": "Agente", "audio": {"id": "A7", "src": "audio/A7.mp3", "dur": "1:33", "short": {"id": "A7c", "src": "audio/A7c.mp3", "dur": "1:19"}}}, {"n": 16, "img": "slides/slide-16.webp", "alt": "Slide 16: Demonstração ao vivo: a missão Nav2", "bloco": "Demo · A8 (reserva)", "quem": "Andrei / Agente", "audio": {"id": "A8", "src": "audio/A8.mp3", "dur": "0:34", "short": null}}, {"n": 17, "img": "slides/slide-17.webp", "alt": "Slide 17: Seis peças de um humanoide no centro logístico", "bloco": "E8", "quem": "Andrei", "audio": null}, {"n": 18, "img": "slides/slide-18.webp", "alt": "Slide 18: Perguntas", "bloco": "E9", "quem": "Andrei", "audio": null}];let i=0;const img=document.getElementById('img'),info=document.getElementById('info'),num=document.getElementById('num'),
+prog=document.getElementById('prog'),pl=document.getElementById('play'),ps=document.getElementById('playShort'),au=document.getElementById('au');
+let cur=null;
+function stop(){au.pause();au.removeAttribute('src');au.load();cur=null;pl.classList.remove('on');ps.classList.remove('on');label();}
+function label(){const a=S[i].audio;if(!a)return;pl.textContent=(cur===a.id?'■ parar ':'▶ ')+a.id+' ('+a.dur+')';
+ if(a.short)ps.textContent=(cur===a.short.id?'■ parar ':'▶ ')+a.short.id+' curto ('+a.short.dur+')';}
+function show(n){stop();i=Math.max(0,Math.min(S.length-1,n));const s=S[i];img.src=s.img;img.alt=s.alt;
+ const ag=s.quem.startsWith('Agente');info.innerHTML='<b class="'+(ag?'ag':'')+'">'+s.quem+' · '+s.bloco+'</b>';
+ num.textContent=(i+1)+' / '+S.length;prog.style.width=((i+1)/S.length*100)+'%';
+ pl.classList.toggle('hide',!s.audio);ps.classList.toggle('hide',!(s.audio&&s.audio.short));label();
+ if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+ if(i+1<S.length){const p=new Image();p.src=S[i+1].img;}}
+function toggle(short){const a=S[i].audio;if(!a)return;const t=short?a.short:a;if(!t)return;
+ if(cur===t.id){stop();return;}au.src=t.src;cur=t.id;au.play();pl.classList.toggle('on',!short);ps.classList.toggle('on',!!short);label();}
+au.addEventListener('ended',()=>{cur=null;pl.classList.remove('on');ps.classList.remove('on');label();});
+function full(){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('full',!!document.fullscreenElement));
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};
+pl.onclick=e=>{e.stopPropagation();toggle(false)};ps.onclick=e=>{e.stopPropagation();toggle(true)};
+document.getElementById('fs').onclick=e=>{e.stopPropagation();full()};
+document.getElementById('stage').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left+r.width*0.25)show(i-1);else show(i+1);};
+document.addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','PageDown','ArrowDown','Enter'].includes(k)||(k===' '&&!S[i].audio)){e.preventDefault();show(i+1);}
+ else if(['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(k)){e.preventDefault();show(i-1);}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(k==='f'||k==='F')full();
+ else if(k==='p'||k==='P'||(k===' '&&S[i].audio)){e.preventDefault();toggle(false);}
+ else if(k==='c'||k==='C')toggle(true);});
+window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1))-1;if(n!==i&&n>=0)show(n);});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

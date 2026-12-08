@@ -44,6 +44,7 @@ O segundo comando precisa do pacote Python no caminho: use o overlay ROS compila
 
 ## Evidências e limites
 
+- Apresentação da defesa, com áudios do agente e roteiro: https://andreiamaral.github.io/pucpr-sri-defesa/apresentacao/
 - [Resultados do Nav2, critérios e tentativas](evidencias/nav2/RELATORIO.md).
 - [Conferência das práticas existentes](evidencias/conferencia_atividades_1_a_5/resultado.json): recalcula auditorias dos dados históricos; não representa nova simulação desses experimentos.
 - [Matriz dos requisitos](docs/MATRIZ_REQUISITOS.md) e [roteiro de defesa](docs/DEFESA.md).
