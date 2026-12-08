@@ -40,7 +40,7 @@ python3 -m unittest discover \
 python3 atividades/06_nav2/scripts/verify_run.py
 ```
 
-O segundo comando precisa do pacote Python no caminho: use o overlay ROS compilado (`source atividades/06_nav2/nav2_ws/install/setup.bash`) ou defina `PYTHONPATH=atividades/06_nav2/nav2_ws/src/sri_nav2_mission`. O workflow `.github/workflows/verify.yml` define a verificação estrutural e os testes do sequenciamento, mas **ainda não foi executado no GitHub Actions**; **a simulação e a GPU são verificadas localmente**, com logs preservados.
+O segundo comando precisa do pacote Python no caminho: use o overlay ROS compilado (`source atividades/06_nav2/nav2_ws/install/setup.bash`) ou defina `PYTHONPATH=atividades/06_nav2/nav2_ws/src/sri_nav2_mission`. O workflow `.github/workflows/verify.yml` executa a verificação estrutural e os testes do sequenciamento no GitHub Actions; **a simulação e a GPU são verificadas localmente**, com logs preservados.
 
 ## Evidências e limites
 
